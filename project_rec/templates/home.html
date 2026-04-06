@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Recruitment Guru{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,1);
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: bold;
+    font-style: italic;
+    color: #2563eb;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+
+}
+
+.logo:active {
+    transform: scale(0.75);
+    color: #301dd8;
+}
+
+.nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav_links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav_links a:hover,
+.nav_links a.active {
+    color: #2563eb;
+}
+
+.nav_buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.icon-btn:hover {
+    background-color: #f3e8ff;
+}
+
+.logout-btn {
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+.hero {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: white;
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.hero-buttons {
+    text-decoration: none;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.primary-btn{
+    text-decoration: none;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background-color: white;
+    color: #2563eb;
+    border: none;
+}
+
+.secondary-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+}
+
+
+.primary-btn:hover {
+    background-color: #f8f9fa;
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+
+.features {
+    text-decoration: none;
+    padding: 4rem 5%;
+    background-color: white;
+}
+.feature-grid {
+    text-decoration: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.feature-card {
+    text-decoration: none;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.feature-card a {
+    display: block; /* Makes the entire card clickable */
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card i {
+    font-size: 2rem;
+    color: #2563eb;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+.feature-card p {
+    color: #6b7280;
+}
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    text-decoration: none;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #e5e7eb;
+    color:#2563eb;
+    transition: all 0.3s ease;
+}
+
+
+.tab-btn:hover{
+    transition: color 0.3s ease;
+
+}
+
+
+.questions-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.question-card {
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.question-header {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.company-tag,
+.role-tag,
+.language-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+}
+
+.company-tag {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.role-tag {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.language-tag {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+}
+
+.question-title {
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.question-stats {
+    display: flex;
+    gap: 1.5rem;
+    color: #6b7280;
+}
+
+.question-stats span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.para{
+    display:flex;
+    margin-bottom:1rem;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .tabs {
+        flex-direction: column;
+    }
+
+    .question-header {
+        flex-wrap: wrap;
+    }
+}
+.main-content {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 5%;
+}
+.home-link {
+    color: blue !important; /* Sets the text color to blue */
+    text-decoration: none; /* Removes underline */
+}
+
+.home-link:hover {
+    color: darkblue; /* Changes to a darker blue when hovered */
+}
+.navbar-icons {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+/* User profile icon */
+.navbar-icons a i.fas.fa-user-alt {
+    color: #fff;
+    font-size: 1.4rem;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar-icons a i.fas.fa-user-alt:hover {
+    color: #2563eb; /* Blue */
+    transform: scale(1.1);
+}
+
+/* Logout button */
+.logout-btn {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    background-color:#2563eb; /* Blue */
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #3b82f6; /* Lighter blue */
+    transform: scale(1.05);
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">RECRUITMENT GURU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link home-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">About</a>
+                    </li>
+                </ul>
+                <div class="navbar-icons">
+                    <a href="{% url 'profile' %}">
+                        <i class="fas fa-user-alt" style="color: #1e40af; font-size: 1.5rem;"></i>
+                    </a>
+                </div>
+                
+                <div class="navbar-icons">
+                    
+                    <a href="{% url 'login' %}" class="logout-btn">Logout</a>
+                </div>
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NIT Andhra Pradesh Interview Experience Platform</h1>
+            <p>Share and learn from real interview experiences to ace your next opportunity</p>
+            <div class="hero-buttons">
+                <a href="{% url 'share_experience' %}" class="primary-btn">Share Experience</a>
+                <a href="{% url 'show_questions' %}" class="secondary-btn">Explore Questions</a>
+                <a href="{% url 'view_answered_questions' %}" class="secondary-btn">Answered Questions</a>
+            </div>
+        </div>
+    </section>
+        <section class="features">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <a href="{% url 'post_question' %}"><h3>Post a Question</h3></a>
+                    <p>Add your query</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-open"></i>
+                    <a href="{% url 'learn_from_peers' %}"><h3>Learn from Peers</h3></a>
+                    <p>Explore questions and get detailed answers</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <a href="{% url 'resources_options' %}"><h3>Resources Shared</h3></a>
+                    <p>Resources shared by your peers</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-briefcase"></i>
+                    <a href="{% url 'internship_options' %}"><h3>Internship Opportunities</h3></a>
+                    <p>Discover relevant internships</p>
+                </div>
+            </div>
+        </section>
+        <main class="main-content">
+        <div class="tabs">
+            <button class="tab-btn active">Interview Preparation</button>
+        </div>
+
+        <div class="questions-list">
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="role-tag">DSA A-Z</span>
+                    <span class="language-tag">English</span>
+                </div>
+                <a href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"> Striver Dsa Sheet</a>
+                <p>DSA resource</p>
+                <div class="question-stats">
+                   
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="role-tag">Software Engineer</span>
+                    <span class="language-tag">English</span>
+                </div>
+                <a href="https://www.geeksforgeeks.org/explore?page=1&company=Google&sortBy=latest"> Google </a>
+                <p>Focus on backtracking and dynamic programming.</p>
+                <div class="question-stats">
+                   
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="role-tag">Software Developer</span>
+                    <span class="language-tag">Telugu</span>
+                </div>
+                <a href="https://www.geeksforgeeks.org/explore?page=1&company=Amazon&sortBy=latest"> Amazon </a>
+                <p>Focus on Dynamic programming and graphs</p>
+                <div class="question-stats">
+                    
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="role-tag">iOS Developer</span>
+                    <span class="language-tag">English</span>
+                </div>
+                <a href="https://www.geeksforgeeks.org/explore?page=1&company=Apple&sortBy=latest"> Apple </a>
+                <p>Prioritize dynamic programming and divide and conquer.</p>
+                <div class="question-stats">
+                    
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="role-tag">Full Stack Developer</span>
+                    <span class="language-tag">English</span>
+                </div>
+                <a href="https://www.geeksforgeeks.org/explore?page=1&company=Facebook&sortBy=latest"> Facebook </a>
+                <p>Master recursion, graphs, and bit manipulation.</p>
+                <div class="question-stats">
+                    
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="role-tag">Software Development</span>
+                    <span class="language-tag">English</span>
+                </div>
+                <a href="https://www.geeksforgeeks.org/explore?page=1&sortBy=submissions"> Others </a>
+                <p>Filter accordingly!</p>
+                <div class="question-stats">
+                    
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    
+</body>
+</html>
+

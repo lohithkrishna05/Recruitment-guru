@@ -1,0 +1,116 @@
+{% block content %}
+<style>
+    .internship-block {
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .internship-block:hover {
+        transform: scale(1.02);
+    }
+
+    .internship-title {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #2563eb;
+    }
+
+    .internship-info {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .apply-btn {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    .apply-btn:hover {
+        background-color: #1d4ed8;
+    }
+
+    .search-bar {
+        max-width: 500px;
+        margin: 0 auto 30px auto;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .search-btn {
+        margin-top: 10px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .search-btn:hover {
+        background-color: #1d4ed8;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Internship Opportunities</h2>
+
+    <form method="get" class="search-bar text-center">
+        <select name="role" class="search-input">
+            <option value="">Select Role</option>
+            <option value="Cyber Security" {% if role == 'Cyber Security' %}selected{% endif %}>Cyber Security</option>
+            <option value="Data Engineer" {% if role == 'Data Engineer' %}selected{% endif %}>Data Engineer</option>
+            {% for role in roles %}
+                <option value="{{ role.role }}" {% if role.role == role %}selected{% endif %}>
+                    {{ role.role|title }}
+                </option>
+            {% endfor %}
+        </select>
+    
+        <button type="submit" class="search-btn">Search</button>
+    </form>
+    
+    {% if role %}
+        <p class="text-center text-muted">Showing results for role: <strong>{{ role|title }}</strong></p>
+    {% endif %}
+
+    {% if internships %}
+        {% for internship in internships %}
+            <div class="internship-block">
+                <div class="text-center">
+                    <h5 class="internship-title">{{ internship.company_name }} - {{ internship.role }}</h5>
+                </div>
+                <p class="internship-info">{{ internship.description }}</p>
+                <p class="text-muted">📍 <strong>Location:</strong> {{ internship.location }}</p>
+                <p class="text-muted">🎓 <strong>Eligibility:</strong> {{ internship.eligibility }}</p>
+                <p class="text-muted">💰 <strong>Stipend:</strong> {{ internship.stipend|default:"Unpaid" }}</p>
+                <p class="text-muted">📅 <strong>Deadline:</strong> {{ internship.deadline }}</p>
+                <div class="text-center">
+                    <a href="{{ internship.apply_link }}" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-center text-muted">No internships available right now.</p>
+    {% endif %}
+</div>
+{% endblock %}

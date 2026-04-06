@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About RecruitmentGuru</title>
+    <style>
+       
+        :root {
+            --primary-800: #2563eb;
+            --primary-600: #2563eb;
+            --primary-50: #ebf8ff;
+            --gray-900: #1a202c;
+            --gray-700: #4a5568;
+            --gray-600: #718096;
+            --gray-100: #f7fafc;
+            --gray-50: #f9f9f9;
+            --space-16: 64px;
+            --space-12: 48px;
+            --space-8: 32px;
+            --space-6: 24px;
+            --space-4: 16px;
+            --space-2: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+            --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+        }
+
+        p {
+            margin: 0 0 var(--space-4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+        }
+
+        .about-hero {
+            background: linear-gradient(to right, var(--primary-800), var(--primary-600));
+            color: white;
+            padding: var(--space-16) 0;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--space-6);
+        }
+
+        .about-hero p {
+            font-size: 1.25rem;
+        }
+
+        .features-section {
+            padding: var(--space-16) 0;
+            background-color: var(--gray-50);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            margin-bottom: var(--space-4);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-600);
+            border-radius: var(--radius-full);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-8);
+        }
+
+        .feature-card {
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            box-shadow: var(--shadow);
+            background-color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-50);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .feature-icon svg {
+            width: 30px;
+            height: 30px;
+            color: var(--primary-600);
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .feature-description {
+            color: var(--gray-700);
+        }
+    </style>
+</head>
+<body>
+    <section class="about-hero">
+        <div class="container">
+            <h1>About RecruitmentGuru</h1>
+            <p>A platform exclusively for students of NIT Andhra Pradesh, aiming to facilitate knowledge exchange for interview preparation.</p>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Features</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 20.5a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17zM12 8.5v4.25l2.75 1.625"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Interview Questions</h3>
+                    <p class="feature-description">Access real interview questions and answers shared by your peers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 7.5l8-4.5 8 4.5v9l-8 4.5-8-4.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Resource Sharing</h3>
+                    <p class="feature-description">Find useful resources and tips shared by fellow students.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 15.5l-9 4.5-9-4.5M3 10.5l9 4.5 9-4.5M12 2.5v12"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Collaborative Learning</h3>
+                    <p class="feature-description">Engage in a peer-driven environment for effective preparation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,275 @@
+
+{% block title %}Interview Questions - Recruitment Guru{% endblock %}
+
+{% block content %}
+<div class="questions-container">
+    <div class="questions-header">
+        <h1>Interview Questions</h1>
+        <p>Learn from shared experiences and help others succeed</p>
+    </div>
+
+    <div class="questions-grid">
+        {% for q in questions %}
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-tags">
+                        <span class="tag category">
+                            <i class="fas fa-folder"></i>
+                            {{ q.category }}
+                        </span>
+                        <span class="tag language">
+                            <i class="fas fa-language"></i>
+                            {{ q.language }}
+                        </span>
+                    </div>
+                    <div class="question-date">
+                        <i class="fas fa-clock"></i>
+                        {{ q.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+
+                <div class="question-content">
+                    <h2>{{ q.title }}</h2>
+                    <p>{{ q.description }}</p>
+                </div>
+
+                <div class="question-footer">
+                    <div class="author">
+                        <i class="fas fa-user"></i>
+                        <span>{{ q.username }}</span>
+                    </div>
+                    <a href="{% url 'answer_question' q.id %}" class="answer-btn">
+                        <i class="fas fa-reply"></i>
+                        Answer
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-comments"></i>
+                <h2>No Questions Yet</h2>
+                <p>Be the first to share your interview experience!</p>
+                <a href="{% url 'post_question' %}" class="post-question-btn">
+                    <i class="fas fa-plus"></i>
+                    Post a Question
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-light: #dbeafe;
+        --secondary: #f8fafc;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+
+    .questions-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .questions-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .questions-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--gray-800);
+        margin-bottom: 0.5rem;
+    }
+
+    .questions-header p {
+        color: var(--gray-600);
+        font-size: 1.125rem;
+    }
+
+    .questions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .question-card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .question-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .question-header {
+        padding: 1.25rem;
+        border-bottom: 1px solid var(--gray-200);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .question-tags {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .tag.category {
+        background-color: var(--primary-light);
+        color: var(--primary);
+    }
+
+    .tag.language {
+        background-color: var(--gray-100);
+        color: var(--gray-700);
+    }
+
+    .question-date {
+        color: var(--gray-600);
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .question-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+    }
+
+    .question-content h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin-bottom: 0.75rem;
+    }
+
+    .question-content p {
+        color: var(--gray-600);
+        line-height: 1.6;
+    }
+
+    .question-footer {
+        padding: 1.25rem;
+        border-top: 1px solid var(--gray-200);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .author {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gray-600);
+        font-size: 0.875rem;
+    }
+
+    .answer-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .answer-btn:hover {
+        background-color: var(--primary-dark);
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 1rem;
+        box-shadow: var(--shadow);
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: var(--gray-300);
+        margin-bottom: 1.5rem;
+    }
+
+    .empty-state h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: var(--gray-600);
+        margin-bottom: 1.5rem;
+    }
+
+    .post-question-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: 0.75rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .post-question-btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+        .questions-header h1 {
+            font-size: 2rem;
+        }
+
+        .questions-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .question-header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}

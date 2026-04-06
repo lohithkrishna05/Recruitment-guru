@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Posted Questions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      padding: 2rem;
+    }
+    .question-card {
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>My Posted Interview Questions</h2>
+
+  {% if questions %}
+    {% for q in questions %}
+      <div class="question-card">
+        <h3>{{ q.title }}</h3>
+        <p><strong>Category:</strong> {{ q.category }} | <strong>Language:</strong> {{ q.language }}</p>
+        <p>{{ q.description }}</p>
+        <p><em>Posted on {{ q.created_at }}</em></p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>You haven't posted any questions yet.</p>
+  {% endif %}
+</body>
+</html>

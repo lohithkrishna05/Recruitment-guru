@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learn from Peers</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f9fafb;
+        }
+
+        h1 {
+            color: #1f2937;
+            font-size: 1.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .experience-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            background-color: #f8faff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-card h3 {
+            margin: 0;
+            color: #2563eb;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .experience-card p {
+            color: #4b5563;
+            margin: 0.75rem 0;
+            line-height: 1.6;
+        }
+
+        .experience-card small {
+            color: #6b7280;
+            font-size: 0.875rem;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .no-experiences {
+            color: #6b7280;
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 1px dashed #e5e7eb;
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 0.625rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .search-btn {
+            padding: 0.625rem 1rem;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .clear-search {
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+        }
+
+        .clear-search:hover {
+            text-decoration: underline;
+        }
+
+        .buttons {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: white;
+            background-color: #2563eb;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .like-btn.liked {
+            background-color: #3b82f6;
+        }
+
+        .dislike-btn.disliked {
+            background-color: #ef4444;
+        }
+
+        .dislike-btn {
+            background-color: #dc2626;
+        }
+
+        .dislike-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .like-count, .dislike-count {
+            font-weight: 500;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <h1>Experiences Shared by Your Peers</h1>
+
+    <div class="search-container">
+        <form action="{% url 'learn_from_peers' %}" method="get" class="search-form">
+            <input type="text" name="company" placeholder="Search by company name..." value="{{ search_query }}">
+            <button type="submit" class="search-btn">Search</button>
+            {% if search_query %}
+                <a href="{% url 'learn_from_peers' %}" class="clear-search">Clear Search</a>
+            {% endif %}
+        </form>
+    </div>
+
+    {% for exp in experiences %}
+    <div class="experience-card" id="experience-{{ exp.id }}">
+        <h3>{{ exp.company_name }} – {{ exp.role }}</h3>
+        <p>{{ exp.description }}</p>
+        <small>By {{ exp.username }} ({{ exp.branch }}, {{ exp.graduation_year }})</small>
+        
+        <div class="buttons">
+            <form action="{% url 'like_experience' exp.id %}" method="post" id="like-form-{{ exp.id }}">
+                {% csrf_token %}
+                <button type="submit" class="like-btn {% if exp.liked_by_user %}liked{% endif %}" id="like-btn-{{ exp.id }}">
+                    {% if exp.liked_by_user %}Unlike{% else %}Like{% endif %}
+                </button>
+            </form>
+            <span class="like-count" id="like-count-{{ exp.id }}">{{ exp.likes }} Likes</span>
+            
+            <form action="{% url 'dislike_experience' exp.id %}" method="post" id="dislike-form-{{ exp.id }}">
+                {% csrf_token %}
+                <button type="submit" class="dislike-btn {% if exp.disliked_by_user %}disliked{% endif %}" id="dislike-btn-{{ exp.id }}">
+                    {% if exp.disliked_by_user %}Undislike{% else %}Dislike{% endif %}
+                </button>
+            </form>
+            <span class="dislike-count" id="dislike-count-{{ exp.id }}">{{ exp.dislikes }} Dislikes</span>
+        </div>
+    </div>
+    {% empty %}
+    <p class="no-experiences">No experiences shared yet.</p>
+    {% endfor %}
+
+    <script>
+        {% for exp in experiences %}
+        document.getElementById("like-form-{{ exp.id }}").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const likeBtn = document.getElementById("like-btn-{{ exp.id }}");
+            const likeCount = document.getElementById("like-count-{{ exp.id }}");
+            const dislikeBtn = document.getElementById("dislike-btn-{{ exp.id }}");
+            const form = this;
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    const isLiked = likeBtn.classList.contains('liked');
+                    
+                    if (isLiked) {
+                        likeBtn.textContent = 'Like';
+                        likeBtn.classList.remove('liked');
+                        
+                        let currentLikes = parseInt(likeCount.textContent);
+                        likeCount.textContent = (currentLikes - 1) + ' Likes';
+                    } else {
+                        likeBtn.textContent = 'Unlike';
+                        likeBtn.classList.add('liked');
+                        
+                        // If the user was disliking, remove the dislike
+                        if (dislikeBtn.classList.contains('disliked')) {
+                            dislikeBtn.textContent = 'Dislike';
+                            dislikeBtn.classList.remove('disliked');
+                            
+                            let currentDislikes = parseInt(document.getElementById("dislike-count-{{ exp.id }}").textContent);
+                            document.getElementById("dislike-count-{{ exp.id }}").textContent = (currentDislikes - 1) + ' Dislikes';
+                        }
+                        
+                        let currentLikes = parseInt(likeCount.textContent);
+                        likeCount.textContent = (currentLikes + 1) + ' Likes';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+
+        document.getElementById("dislike-form-{{ exp.id }}").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const dislikeBtn = document.getElementById("dislike-btn-{{ exp.id }}");
+            const dislikeCount = document.getElementById("dislike-count-{{ exp.id }}");
+            const likeBtn = document.getElementById("like-btn-{{ exp.id }}");
+            const form = this;
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    const isDisliked = dislikeBtn.classList.contains('disliked');
+                    
+                    if (isDisliked) {
+                        dislikeBtn.textContent = 'Dislike';
+                        dislikeBtn.classList.remove('disliked');
+                        
+                        let currentDislikes = parseInt(dislikeCount.textContent);
+                        dislikeCount.textContent = (currentDislikes - 1) + ' Dislikes';
+                    } else {
+                        dislikeBtn.textContent = 'Undislike';
+                        dislikeBtn.classList.add('disliked');
+                        
+                        // If the user was liking, remove the like
+                        if (likeBtn.classList.contains('liked')) {
+                            likeBtn.textContent = 'Like';
+                            likeBtn.classList.remove('liked');
+                            
+                            let currentLikes = parseInt(document.getElementById("like-count-{{ exp.id }}").textContent);
+                            document.getElementById("like-count-{{ exp.id }}").textContent = (currentLikes - 1) + ' Likes';
+                        }
+                        
+                        let currentDislikes = parseInt(dislikeCount.textContent);
+                        dislikeCount.textContent = (currentDislikes + 1) + ' Dislikes';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+        {% endfor %}
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shared Resources</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            margin: 10px auto;
+            max-width: 600px;
+        }
+
+        .resource-card h3 {
+            margin: 0 0 5px;
+            color: #007bff;
+        }
+
+        .resource-card a {
+            color: #333;
+            word-break: break-all;
+        }
+
+        .meta {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Shared Resources</h2>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Search by topic..." value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if message %}
+        <p class="no-results">{{ message }}</p>
+    {% endif %}
+
+    {% for resource in resources %}
+        <div class="resource-card">
+            <h3>{{ resource.topic }}</h3>
+            <p><a href="{{ resource.link }}" target="_blank">{{ resource.link }}</a></p>
+            <p class="meta">Shared by {{ resource.username }}</p>
+        </div>
+    {% endfor %}
+
+</body>
+</html>

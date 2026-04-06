@@ -1,0 +1,229 @@
+{% block title %}Share Experience{% endblock %}
+
+{% block content %}
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<div class="share-experience-container">
+    <div class="experience-form-wrapper">
+        <div class="form-header">
+            <h2>Share Your Interview Experience</h2>
+            <p>Help others prepare by sharing your interview journey</p>
+        </div>
+        
+        <form method="post" class="experience-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="company_name">Company Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-building"></i>
+                    <input type="text" id="company_name" name="company_name" placeholder="Enter company name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Job Role</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-briefcase"></i>
+                    <input type="text" id="role" name="role" placeholder="Enter job role" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Interview Experience</label>
+                <div class="input-wrapper">
+                    <textarea id="description" name="description" placeholder="Share your interview experience in detail..." rows="6" required></textarea>
+                </div>
+                <p class="form-hint">Include details about questions asked, interview process, and tips for preparation</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Share Experience
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .share-experience-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .experience-form-wrapper {
+        background: linear-gradient(to bottom right, #ffffff, #f8fafc);
+        border-radius: 16px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05),
+                   0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        padding: 2.5rem;
+        border: 1px solid rgba(229, 231, 235, 0.5);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .form-header h2 {
+        color: #1e40af;
+        font-size: 2.25rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+    }
+
+    .form-header p {
+        color: #64748b;
+        font-size: 1.125rem;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .experience-form {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .form-group label {
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.025em;
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 1rem;
+        color: #64748b;
+        font-size: 1rem;
+        pointer-events: none;
+        transition: color 0.2s ease;
+    }
+
+    .input-wrapper input,
+    .input-wrapper textarea {
+        width: 100%;
+        padding: 1rem 1rem 1rem 2.75rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 1rem;
+        background-color: #ffffff;
+        color: #0f172a;
+        transition: all 0.2s ease;
+    }
+
+    .input-wrapper textarea {
+        padding: 1rem;
+        min-height: 180px;
+        line-height: 1.6;
+        resize: vertical;
+    }
+
+    .input-wrapper input:hover,
+    .input-wrapper textarea:hover {
+        border-color: #cbd5e1;
+    }
+
+    .input-wrapper input:focus,
+    .input-wrapper textarea:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        outline: none;
+    }
+
+    .input-wrapper input:focus + i,
+    .input-wrapper textarea:focus + i {
+        color: #3b82f6;
+    }
+
+    .form-hint {
+        color: #64748b;
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+        line-height: 1.5;
+    }
+
+    .form-actions {
+        margin-top: 1rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.25rem;
+        background: linear-gradient(to right, #2563eb, #1d4ed8);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.125rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        letter-spacing: 0.025em;
+        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.1),
+                   0 2px 4px -1px rgba(37, 99, 235, 0.06);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.15),
+                   0 4px 6px -1px rgba(37, 99, 235, 0.1);
+        background: linear-gradient(to right, #1d4ed8, #1e40af);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .submit-btn i {
+        font-size: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+        .share-experience-container {
+            margin: 1rem auto;
+        }
+
+        .experience-form-wrapper {
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .form-header h2 {
+            font-size: 1.75rem;
+        }
+
+        .form-header p {
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}

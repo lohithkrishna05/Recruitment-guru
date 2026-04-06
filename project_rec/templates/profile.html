@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--primary-light), var(--gray-50));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            background: var(--gray-100);
+            border-radius: 0.75rem;
+            padding: 1rem;
+        }
+
+        .info-icon {
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        .info-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+        }
+
+        .value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        .error {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>User Profile</h2>
+        {% if user %}
+            <div class="info-group">
+                <div class="info-icon"><i class="fas fa-user"></i></div>
+                <div class="info-text">
+                    <div class="label">Username</div>
+                    <div class="value">{{ user.username }}</div>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-text">
+                    <div class="label">Email</div>
+                    <div class="value">{{ user.email }}</div>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="info-text">
+                    <div class="label">Branch</div>
+                    <div class="value">{{ user.branch }}</div>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="info-text">
+                    <div class="label">Graduation Year</div>
+                    <div class="value">{{ user.graduation_year }}</div>
+                </div>
+            </div>
+        {% else %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

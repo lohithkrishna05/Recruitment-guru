@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Answered Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h2 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        form {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        input[type="text"] {
+            padding: 8px 12px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+        .message {
+            text-align: center;
+            color: #999;
+            margin-top: 10px;
+        }
+        .question {
+            background-color: white;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        .question h3 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+        .question p {
+            margin: 8px 0;
+        }
+        .question em {
+            color: #555;
+        }
+        .answers {
+            margin-top: 15px;
+            padding-left: 15px;
+            border-left: 3px solid #d1e0ff;
+        }
+        .answer {
+            margin-bottom: 15px;
+        }
+        .answer p {
+            margin: 5px 0;
+        }
+        .answer strong {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Answered Questions</h2>
+
+<form method="get" action="{% url 'view_answered_questions' %}">
+    <input type="text" name="q" placeholder="Search by keyword..." value="{{ search_query|default:'' }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if message %}
+  <p class="message">{{ message }}</p>
+{% endif %}
+
+{% for question in answered_questions %}
+  <div class="question">
+    <h3>{{ question.title }}</h3>
+    <p><strong>Category:</strong> {{ question.category }} | <strong>Language:</strong> {{ question.language }}</p>
+    <p>{{ question.description }}</p>
+    <p><em>Posted at {{ question.question_posted_at }}</em></p>
+
+    <div class="answers">
+      <h4>Answers:</h4>
+      {% for answer in question.answers %}
+        <div class="answer">
+          <p><strong>User {{ answer.answered_by_user }}:</strong> {{ answer.answer_text }}</p>
+          <p><em>Answered at {{ answer.answered_at }}</em></p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endfor %}
+
+</body>
+</html>
